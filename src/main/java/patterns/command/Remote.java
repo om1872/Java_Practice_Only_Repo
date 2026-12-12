@@ -7,7 +7,7 @@ public class Remote {
 
     public Remote() {
         commands = new ICommand[numberOfButtons];
-        state = new Boolean[numberOfButtons];
+        state = new boolean[numberOfButtons];
         for (int i = 0; i < numberOfButtons; i++) {
             commands[i] = null;
             state[i] = false;
