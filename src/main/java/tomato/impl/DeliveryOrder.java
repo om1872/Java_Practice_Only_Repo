@@ -1,0 +1,64 @@
+package tomato.impl;
+
+import java.time.LocalDateTime;
+import java.util.*;
+import tomato.IOrder;
+import tomato.entities.Item;
+
+public class DeliveryOrder implements IOrder {
+    String id;
+    int userId;
+    List<Item> items;
+    Double totalPrice;
+    String deliveryAddress;
+    LocalDateTime scheduledTime;
+    String status;
+
+    public DeliveryOrder(int userId) {
+        this.id = UUID.randomUUID().toString();
+        this.userId = userId;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public Double getTotalPrice() {
+        return totalPrice;
+    }
+
+    public void setItems(List<Item> items) {
+        List<Item> itemList = new ArrayList<>();
+        for (Item item : items) {
+            Item item1 = item.getCopy();
+            itemList.add(item1);
+        }
+        this.items = itemList;
+        this.totalPrice = getTotalItemsPrice();
+    }
+
+    public void setDeliveryAddress(String deliveryAddress) {
+        this.deliveryAddress = deliveryAddress;
+    }
+
+    public void setScheduledTime(LocalDateTime scheduledTime) {
+        this.scheduledTime = scheduledTime;
+    }
+
+    private Double getTotalItemsPrice() {
+        Double totalPrice = 0D;
+        for (Item item : items) {
+            totalPrice += item.getPrice();
+        }
+        return totalPrice;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+}
