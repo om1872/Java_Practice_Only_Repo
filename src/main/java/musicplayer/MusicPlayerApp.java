@@ -24,10 +24,11 @@ public class MusicPlayerApp {
         // Headphones connect
         deviceManager.connect(DeviceType.HEADPHONES);
 
-        // Song play n pause
+        // Play, pause, and resume the same song
         IPlayer player = new SimplePlayer();
         player.play(s1);
         player.pause();
+        player.play(s1);
 
         Playlist p1 = playlistManager.createPlaylist("fav");
         p1.addSong(s1);

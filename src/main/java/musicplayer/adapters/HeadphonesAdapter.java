@@ -20,6 +20,11 @@ public class HeadphonesAdapter implements IOutputAdapter {
     }
 
     @Override
+    public void resume() {
+        headphonesAPI.resumeOnHeadphone();
+    }
+
+    @Override
     public void connect() {
         headphonesAPI.connectHeadphone();
     }

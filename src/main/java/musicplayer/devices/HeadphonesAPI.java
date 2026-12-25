@@ -19,4 +19,8 @@ public class HeadphonesAPI {
     public void playOnHeadphone(String data) {
         System.out.println("Headphone playing on " + data);
     }
+
+    public void resumeOnHeadphone() {
+        System.out.println("Headphone resuming playback");
+    }
 }

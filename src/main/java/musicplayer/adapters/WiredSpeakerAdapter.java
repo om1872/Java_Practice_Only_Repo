@@ -19,6 +19,11 @@ public class WiredSpeakerAdapter implements IOutputAdapter {
     }
 
     @Override
+    public void resume() {
+        wiredSpeakerAPI.resumeOnWiredSpeaker();
+    }
+
+    @Override
     public void connect() {
         wiredSpeakerAPI.connectWiredSpeaker();
     }

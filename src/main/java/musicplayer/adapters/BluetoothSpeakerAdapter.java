@@ -19,6 +19,11 @@ public class BluetoothSpeakerAdapter implements IOutputAdapter {
     }
 
     @Override
+    public void resume() {
+        bluetoothSpeakerAPI.resumeOnBluetoothSpeaker();
+    }
+
+    @Override
     public void connect() {
         bluetoothSpeakerAPI.connectBluetoothSpeaker();
     }

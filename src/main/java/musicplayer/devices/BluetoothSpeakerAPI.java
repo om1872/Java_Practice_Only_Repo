@@ -19,4 +19,8 @@ public class BluetoothSpeakerAPI {
     public void playOnBluetoothSpeaker(String data) {
         System.out.println("BluetoothSpeaker playing on " + data);
     }
+
+    public void resumeOnBluetoothSpeaker() {
+        System.out.println("BluetoothSpeaker resuming playback");
+    }
 }

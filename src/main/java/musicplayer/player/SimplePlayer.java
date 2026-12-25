@@ -11,6 +11,7 @@ import musicplayer.model.Song;
 
 public class SimplePlayer implements IPlayer {
     private Song currentSong;
+    private IOutputAdapter playbackAdapter;
     private boolean isPaused;
     private final DeviceManager deviceManager;
     private final PlaylistManager playlistManager;
@@ -28,21 +29,16 @@ public class SimplePlayer implements IPlayer {
             throw new IllegalStateException("No device connected");
         }
 
-        if(currentSong == song) {
-            if(isPaused) {
-                System.out.println("Resuming");
-                deviceManager.getCurrentConnectedAdapter().play(song.getSong());
-                isPaused = false;
-            } else {
-                System.out.println("Replaying");
-                deviceManager.getCurrentConnectedAdapter().play(song.getSong());
-            }
+        if (isPaused && currentSong == song && playbackAdapter == outputAdapter) {
+            outputAdapter.resume();
+            isPaused = false;
+            return;
         }
 
+        outputAdapter.play(song.getSong());
         currentSong = song;
+        playbackAdapter = outputAdapter;
         isPaused = false;
-
-        deviceManager.getCurrentConnectedAdapter().play(song.getSong());
     }
 
     @Override
@@ -76,6 +72,7 @@ public class SimplePlayer implements IPlayer {
 
     private void stop() {
         currentSong = null;
+        playbackAdapter = null;
         isPaused = false;
     }
 }

@@ -19,4 +19,8 @@ public class WiredSpeakerAPI {
     public void playOnWiredSpeaker(String data) {
         System.out.println("WiredSpeaker playing on " + data);
     }
+
+    public void resumeOnWiredSpeaker() {
+        System.out.println("WiredSpeaker resuming playback");
+    }
 }
